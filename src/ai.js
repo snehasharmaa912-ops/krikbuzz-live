@@ -1,10 +1,10 @@
 const {LLM_URL,LLM_KEY,LLM_MODEL}=process.env;
-export async function llm(system,user){
+export async function llm(system,user,model=process.env.LLM_SMART_MODEL||LLM_MODEL){
   if(!LLM_KEY)return null;
   try{
     const r=await fetch(LLM_URL,{method:'POST',signal:AbortSignal.timeout(4000),
       headers:{'Content-Type':'application/json',Authorization:`Bearer ${LLM_KEY}`},
-      body:JSON.stringify({model:LLM_MODEL,messages:[{role:'system',content:system},{role:'user',content:user}]})});
+      body:JSON.stringify({model,messages:[{role:'system',content:system},{role:'user',content:user}]})});
     if(!r.ok)return null;
     return (await r.json()).choices[0].message.content.trim();
   }catch{return null;}
