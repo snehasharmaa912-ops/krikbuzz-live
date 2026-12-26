@@ -5,5 +5,3 @@ Browser → Express (REST + static) and `ws` hub → Postgres. One Node process 
 - **Locking:** only the over after the current one is accepted; the primary key stops double predictions.
 - **At 100,000 fans:** the single process's socket fan-out breaks first, then chat moderation calls and replay queries. Fix: several WebSocket nodes with Redis pub/sub, one separate simulator, cached recent balls.
 - On free hosting the demo pauses when nobody is watching, to save database compute.
-- On free hosting the demo pauses when nobody is watching, to save database compute.
-- On free hosting the demo pauses when nobody is watching, to save database compute.
