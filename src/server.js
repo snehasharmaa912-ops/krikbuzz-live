@@ -77,7 +77,7 @@ async function summarise(b){
   send({type:'summary',...summary});
 }
 
-const app=express();app.use(express.json({limit:'10kb'}));app.use(express.static('public'));
+const app=express();let seen=Date.now();app.use('/api/matches',(a,b,n)=>{seen=Date.now();n();});let seen=Date.now();app.use('/api/matches',(a,b,n)=>{seen=Date.now();n();});app.use(express.json({limit:'10kb'}));app.use(express.static('public'));
 const h=f=>(req,res,next)=>f(req,res).catch(next);
 const fail=(res,code,error)=>res.status(code).json({error});
 const auth=(req,res,next)=>{try{req.user=jwt.verify(req.headers.authorization?.split(' ')[1],JWT_SECRET);next();}catch{fail(res,401,'Please log in');}};
@@ -149,4 +149,4 @@ new WebSocketServer({server,path:'/ws'}).on('connection',async(ws,req)=>{
   }catch{ws.close(1011);}
 });
 server.listen(PORT,()=>console.log('listening',PORT));
-if(leader)(async function loop(){await tick().catch(console.error);setTimeout(loop,2500);})();
+if(leader)(async function loop(){if(clients.size||Date.now()-seen<60000)if(clients.size||Date.now()-seen<60000)await tick().catch(console.error);setTimeout(loop,2500);})();
