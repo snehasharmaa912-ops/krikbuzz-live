@@ -1,0 +1,2 @@
+{"name":"krikbuzz-live","type":"module","scripts":{"start":"node src/server.js","test":"node --test test/*.test.js","load":"node test/load.js"},
+"dependencies":{"express":"^4.21.0","ws":"^8.18.0","ioredis":"^5.4.1","web-push":"^3.6.7","pg":"^8.13.0","bcryptjs":"^2.4.3","jsonwebtoken":"^9.0.2"}}
