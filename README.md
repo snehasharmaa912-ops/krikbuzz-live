@@ -1,9 +1,32 @@
 # Krikbuzz Live
-Run: `npm install`, set the variables in `.env.example`, then `node --env-file=.env src/server.js`.
-`LLM_URL` is any OpenAI-compatible chat completions URL (for example Groq or OpenRouter).
-Test: `npm test` (set `BASE_URL` for contract tests); load test: `npm run load -- https://your-live-link`.
-Includes AI innings summaries and an offline scorecard (PWA). Also has Redis fan-out, wicket push and voice questions.
 
-## Optional
-- Scaling: set `REDIS_URL` on both instances and `SIMULATOR=off` on the second. Rate limits are per instance.
-- Push: run `npx web-push generate-vapid-keys` and set `VAPID_PUBLIC` and `VAPID_PRIVATE`.
+A real-time cricket match centre with AI.
+
+**Live:** https://krikbuzz-live-7rl3.onrender.com
+
+## Features
+- Sign up and log in, with fan and admin roles
+- Live scoreboard and ball-by-ball feed over WebSocket, with replay on reconnect
+- Over predictions and a leaderboard
+- Fan chat with rate limiting and moderation
+- AI commentary and "Ask the match"
+
+## Tech
+Node.js, Express, ws, Postgres (Neon), Groq, hosted on Render.
+
+## Run locally
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill it in. `LLM_SMART_MODEL` is optional.
+3. `node --env-file=.env src/server.js`
+
+## Test
+- Unit tests: `npm test`
+- Contract tests: `BASE_URL=<site-url> npm test`
+- Load test (50 clients): `npm run load -- <site-url>`
+
+## Limitations
+- On free hosting the demo pauses when nobody is watching.
+- AI free limits are small, so commentary falls back to template text.
+- Code for innings summaries, offline scorecard, Redis scaling, wicket alerts and voice is included but not yet tested live.
+
+See `ARCHITECTURE.md` for design notes.
